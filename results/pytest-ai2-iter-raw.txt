@@ -1,0 +1,146 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/lenovo/lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 141 items
+
+tests_ai2/test_calc.py ................................................. [ 34%]
+....x.......x.........................F.......................FFFFF.F... [ 85%]
+...........F........                                                     [100%]
+
+=================================== FAILURES ===================================
+_______________ test_gpa_duplicate_scores_do_not_change_average ________________
+
+    def test_gpa_duplicate_scores_do_not_change_average():
+>       assert gpa([90, 90, 80]) == pytest.approx(
+            gpa([90, 80])
+        )
+E       assert 3.6666666666666665 == 3.5 ± 3.5e-06
+E         
+E         comparison failed
+E         Obtained: 3.6666666666666665
+E         Expected: 3.5 ± 3.5e-06
+
+tests_ai2/test_calc.py:252: AssertionError
+__________________ test_lab_above_40_must_raise_error[40.01] ___________________
+
+lab = 40.01
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40.01, 41, 45, 49.99, 50],
+    )
+    def test_lab_above_40_must_raise_error(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:338: Failed
+____________________ test_lab_above_40_must_raise_error[41] ____________________
+
+lab = 41
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40.01, 41, 45, 49.99, 50],
+    )
+    def test_lab_above_40_must_raise_error(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:338: Failed
+____________________ test_lab_above_40_must_raise_error[45] ____________________
+
+lab = 45
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40.01, 41, 45, 49.99, 50],
+    )
+    def test_lab_above_40_must_raise_error(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:338: Failed
+__________________ test_lab_above_40_must_raise_error[49.99] ___________________
+
+lab = 49.99
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40.01, 41, 45, 49.99, 50],
+    )
+    def test_lab_above_40_must_raise_error(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:338: Failed
+____________________ test_lab_above_40_must_raise_error[50] ____________________
+
+lab = 50
+
+    @pytest.mark.parametrize(
+        "lab",
+        [40.01, 41, 45, 49.99, 50],
+    )
+    def test_lab_above_40_must_raise_error(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:338: Failed
+_____________________ test_lab_valid_boundary_values[0.01] _____________________
+
+lab = 0.01
+
+    @pytest.mark.parametrize(
+        "lab",
+        [0, 0.01, 20, 39.99, 40],
+    )
+    def test_lab_valid_boundary_values(lab):
+        result = total_score(5, lab, 5, 5, 15)
+>       assert result == 30 + lab
+E       assert 30.009999999999998 == (30 + 0.01)
+
+tests_ai2/test_calc.py:348: AssertionError
+_________ test_total_score_rejects_just_outside_limits[5-40.01-5-5-15] _________
+
+att = 5, lab = 40.01, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        ("att", "lab", "quiz1", "quiz2", "exam"),
+        [
+            (10.01, 20, 5, 5, 15),
+            (5, 40.01, 5, 5, 15),
+            (5, 20, 10.01, 5, 15),
+            (5, 20, 5, 10.01, 15),
+            (5, 20, 5, 5, 30.01),
+            (-0.01, 20, 5, 5, 15),
+            (5, -0.01, 5, 5, 15),
+            (5, 20, -0.01, 5, 15),
+            (5, 20, 5, -0.01, 15),
+            (5, 20, 5, 5, -0.01),
+        ],
+    )
+    def test_total_score_rejects_just_outside_limits(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:410: Failed
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_gpa_duplicate_scores_do_not_change_average
+FAILED tests_ai2/test_calc.py::test_lab_above_40_must_raise_error[40.01] - Fa...
+FAILED tests_ai2/test_calc.py::test_lab_above_40_must_raise_error[41] - Faile...
+FAILED tests_ai2/test_calc.py::test_lab_above_40_must_raise_error[45] - Faile...
+FAILED tests_ai2/test_calc.py::test_lab_above_40_must_raise_error[49.99] - Fa...
+FAILED tests_ai2/test_calc.py::test_lab_above_40_must_raise_error[50] - Faile...
+FAILED tests_ai2/test_calc.py::test_lab_valid_boundary_values[0.01] - assert ...
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_just_outside_limits[5-40.01-5-5-15]
+=================== 8 failed, 131 passed, 2 xfailed in 0.16s ===================
